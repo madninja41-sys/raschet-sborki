@@ -467,4 +467,16 @@ if ('serviceWorker' in navigator) {
       .catch(error => console.error('Ошибка:', error));
   });
 }
-</script></body></html>
+</script></body><script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./service-worker.js')
+      .then(function(registration) {
+        console.log('Service Worker подключён');
+      })
+      .catch(function(error) {
+        console.error('Ошибка Service Worker:', error);
+      });
+  });
+}
+</script></html>
